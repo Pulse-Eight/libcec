@@ -379,6 +379,11 @@ int CSLCommandHandler::HandleSetStreamPath(const cec_command &command)
 void CSLCommandHandler::IgnoreTvRoutingChanges(void)
 {
   CLockObject lock(m_SLMutex);
+  /* only while the TV powers on. it repeats the SimpLink handshake every few seconds while
+     it's on and sends the vendor 'power on' command whenever it switches to this source, so
+     arming the window again then would stop the user from switching away from libCEC */
+  if (m_bSLEnabled)
+    return;
   m_ignoreTvRoute.Init(SL_IGNORE_TV_ROUTE_TIMEOUT_MS);
 }
 
