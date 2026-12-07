@@ -1284,11 +1284,17 @@ bool CCECCommandHandler::Transmit(cec_command &command, bool bSuppressWait, bool
     }
   }
 
+  CECClientPtr client;
+  if (command.opcode == CEC_OPCODE_ACTIVE_SOURCE || command.opcode == CEC_OPCODE_REPORT_PHYSICAL_ADDRESS)
+    client = m_processor->GetClient(command.initiator);
+
   {
     uint8_t iTries(0), iMaxTries(m_iTransmitRetries + 1);
     while (!bReturn && ++iTries <= iMaxTries)
     {
-      if ((bReturn = m_processor->Transmit(command, bIsReply)) == true)
+      bReturn = client ? client->TransmitPhysicalAddressCommand(command, bIsReply) :
+                         m_processor->Transmit(command, bIsReply);
+      if (bReturn)
       {
 #ifdef CEC_DEBUGGING
         LIB_CEC->AddLog(CEC_LOG_DEBUG, "command transmitted");

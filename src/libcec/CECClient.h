@@ -240,6 +240,8 @@ namespace CEC
      * @brief Reset the physical address from the configuration.
      */
     virtual void ResetPhysicalAddress(void);
+    bool TransmitPhysicalAddressCommand(const cec_command &command, bool bIsReply);
+    bool RefreshAutoPhysicalAddress(void);
 
     /*!
      * @brief Called when another device on the bus reported the physical address that
@@ -292,7 +294,7 @@ namespace CEC
     virtual bool                  PingAdapter(void);
     virtual bool                  Transmit(const cec_command &data, bool bIsReply);
     virtual bool                  SetLogicalAddress(const cec_logical_address iLogicalAddress);
-    virtual bool                  SetPhysicalAddress(const uint16_t iPhysicalAddress);
+    virtual bool                  SetPhysicalAddress(const uint16_t iPhysicalAddress, bool bConfigured = false);
     virtual bool                  SetHDMIPort(const cec_logical_address iBaseDevice, const uint8_t iPort, bool bForce = false);
     virtual bool                  SendPowerOnDevices(const cec_logical_address address = CECDEVICE_TV);
     virtual bool                  SendStandbyDevices(const cec_logical_address address = CECDEVICE_BROADCAST);
@@ -473,6 +475,7 @@ namespace CEC
      *         of the base device isn't known.
      */
     virtual uint16_t GetPhysicalAddressFromPort(const cec_logical_address iBaseDevice, const uint8_t iPort);
+    bool GetPolledPhysicalAddress(uint16_t &iAddress);
 
     /*!
      * @brief Replaces all device types in m_configuration by types that are supported by the command handler of the TV
@@ -502,6 +505,7 @@ namespace CEC
 
     CCECProcessor *                          m_processor;                         /**< a pointer to the processor */
     libcec_configuration                     m_configuration;                     /**< the configuration of this client */
+    bool                                     m_bAutoPhysicalAddress;              /**< true when the client supplied neither an address nor a base device and port */
     bool                                     m_bInitialised;                      /**< true when initialised, false otherwise */
     bool                                     m_bRegistered;                       /**< true when registered in the processor, false otherwise */
     CMutex                                   m_mutex;                             /**< mutex for changes to this instance */
