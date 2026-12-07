@@ -111,6 +111,7 @@ namespace CEC
       bool                  IsPresentDevice(cec_logical_address address);
       bool                  IsPresentDeviceType(cec_device_type type);
       uint16_t              GetDetectedPhysicalAddress(void) const;
+      cec_adapter_type      GetAdapterType(void) const;
       uint64_t              GetLastTransmission(void) const { return m_iLastTransmission; }
       cec_logical_address   GetActiveSource(bool bRequestActiveSource = true);
       bool                  IsActiveSource(cec_logical_address iAddress);
