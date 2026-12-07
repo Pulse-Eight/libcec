@@ -1367,6 +1367,15 @@ bool CCECCommandHandler::ActivateSource(bool bTransmitDelayedCommandsOnly /* = f
     // retry later
     if (bActiveSourceFailed || !bSourceSwitchAllowed)
     {
+      // without a valid physical address the source is activated when the address changes
+      if (!m_busDevice->HasValidPhysicalAddress())
+      {
+        LIB_CEC->AddLog(CEC_LOG_DEBUG, "'%s' has no valid physical address, activating it when it has one", m_busDevice->GetLogicalAddressName());
+        CLockObject lock(m_mutex);
+        m_iActiveSourcePending = 0;
+        return false;
+      }
+
       LIB_CEC->AddLog(CEC_LOG_DEBUG, "failed to make '%s' the active source. will retry later", m_busDevice->GetLogicalAddressName());
       int64_t now(GetTimeMs());
       CLockObject lock(m_mutex);
