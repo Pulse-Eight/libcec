@@ -409,6 +409,19 @@ bool CSLCommandHandler::SuppressTvRoutingChange(const cec_command &command)
   activeSource->GetHandler()->ScheduleActivateSource(SL_TV_ROUTE_SETTLE_MS);
   activeSource->MarkHandlerReady();
 
+  /* the TV switched to the source that is kept active, so it finished powering on.
+     routing changes after this one come from the user and must not be ignored */
+  if (command.parameters.size >= 2)
+  {
+    uint16_t iAddress = ((uint16_t)command.parameters[0] << 8) | ((uint16_t)command.parameters[1]);
+    if (iAddress == activeSource->GetCurrentPhysicalAddress())
+    {
+      LIB_CEC->AddLog(CEC_LOG_DEBUG, "the TV switched to %s (%X), no longer ignoring its routing changes", activeSource->GetLogicalAddressName(), activeSource->GetLogicalAddress());
+      CLockObject lock(m_SLMutex);
+      m_ignoreTvRoute = CTimeout();
+    }
+  }
+
   return true;
 }
 
