@@ -126,6 +126,8 @@ CCECBusDevice *CCECDeviceMap::At(uint8_t iAddress) const
 void CCECDeviceMap::Clear(void)
 {
   for (CECDEVICEMAP::iterator it = m_busDevices.begin(); it != m_busDevices.end(); it++)
+    it->second->StopHandler();
+  for (CECDEVICEMAP::iterator it = m_busDevices.begin(); it != m_busDevices.end(); it++)
     delete it->second;
   m_busDevices.clear();
 }

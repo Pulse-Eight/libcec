@@ -60,7 +60,7 @@ CPowerStatusCheck::~CPowerStatusCheck(void)
 void* CPowerStatusCheck::Process(void)
 {
   m_event.Wait(SY_POWER_STATUS_CHECK_TIME_MS);
-  if (!IsRunning())
+  if (IsStopped())
     return NULL;
 
   CCECBusDevice* tv = m_handler->m_processor->GetDevice(CECDEVICE_TV);
@@ -84,7 +84,13 @@ CSYCommandHandler::CSYCommandHandler(CCECBusDevice *busDevice,
 
 CSYCommandHandler::~CSYCommandHandler(void)
 {
+  StopHandler();
+}
+
+void CSYCommandHandler::StopHandler(void)
+{
   delete m_powerStatusCheck;
+  m_powerStatusCheck = NULL;
 }
 
 bool CSYCommandHandler::TransmitVendorID(const cec_logical_address iInitiator, const cec_logical_address iDestination, uint64_t UNUSED(iVendorId), bool bIsReply)

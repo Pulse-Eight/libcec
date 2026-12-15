@@ -58,10 +58,10 @@ void* CImageViewOnCheck::Process(void)
 {
   CCECBusDevice* tv = m_handler->m_processor->GetDevice(CECDEVICE_TV);
   cec_power_status status(CEC_POWER_STATUS_UNKNOWN);
-  while (status != CEC_POWER_STATUS_ON)
+  while (!IsStopped() && status != CEC_POWER_STATUS_ON)
   {
     m_event.Wait(TV_ON_CHECK_TIME_MS);
-    if (!IsRunning())
+    if (IsStopped())
       return NULL;
 
     status = tv->GetPowerStatus(m_handler->m_busDevice->GetLogicalAddress());
@@ -92,7 +92,13 @@ CPHCommandHandler::CPHCommandHandler(CCECBusDevice *busDevice,
 
 CPHCommandHandler::~CPHCommandHandler(void)
 {
+  StopHandler();
+}
+
+void CPHCommandHandler::StopHandler(void)
+{
   delete m_imageViewOnCheck;
+  m_imageViewOnCheck = NULL;
 }
 
 bool CPHCommandHandler::InitHandler(void)

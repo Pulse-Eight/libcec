@@ -66,6 +66,7 @@ namespace CEC
     virtual ~CPHCommandHandler(void);
 
     bool InitHandler(void);
+    void StopHandler(void);
 
   protected:
     /**

@@ -166,6 +166,13 @@ CCECBusDevice::~CCECBusDevice(void)
   SafeDelete(m_waitForResponse);
 }
 
+void CCECBusDevice::StopHandler(void)
+{
+  CLockObject handlerLock(m_handlerMutex);
+  if (m_handler)
+    m_handler->StopHandler();
+}
+
 bool CCECBusDevice::ReplaceHandler(bool bActivateSource /* = true */)
 {
   if (m_iLogicalAddress == CECDEVICE_BROADCAST)
