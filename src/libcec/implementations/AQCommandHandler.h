@@ -53,6 +53,7 @@ namespace CEC
 
   protected:
     virtual bool PowerOn(const cec_logical_address iInitiator, const cec_logical_address iDestination);
+    void StopHandler(void);
 
   private:
     CAQPowerStatusCheck* m_powerOnCheck;

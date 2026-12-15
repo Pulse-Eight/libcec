@@ -57,7 +57,13 @@ CAQCommandHandler::CAQCommandHandler(CCECBusDevice *busDevice,
 
 CAQCommandHandler::~CAQCommandHandler(void)
 {
+  StopHandler();
+}
+
+void CAQCommandHandler::StopHandler(void)
+{
   delete m_powerOnCheck;
+  m_powerOnCheck = NULL;
 }
 
 bool CAQCommandHandler::PowerOn(const cec_logical_address iInitiator, const cec_logical_address iDestination)

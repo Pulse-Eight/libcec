@@ -69,6 +69,8 @@ namespace CEC
                       int64_t iActiveSourcePending = 0);
     virtual ~CSYCommandHandler(void);
 
+    void StopHandler(void);
+
   protected:
     int HandleDeviceVendorCommandWithId(const cec_command &command);
     int HandleGiveDevicePowerStatus(const cec_command &command);

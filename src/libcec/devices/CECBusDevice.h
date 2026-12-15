@@ -91,6 +91,7 @@ namespace CEC
     virtual ~CCECBusDevice(void);
 
     virtual bool                  ReplaceHandler(bool bActivateSource = true);
+    virtual void                  StopHandler(void);
 
     // TODO use something smarter than this
     /*!
