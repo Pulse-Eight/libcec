@@ -4,46 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>libCEC — API documentation</title>
+<link rel="stylesheet" href="../site.css">
 <style>
-  :root {
-    --bg: #f6f8fa; --card: #ffffff; --fg: #1f2328; --muted: #57606a;
-    --border: #d0d7de; --accent: #0969da; --accent-fg: #ffffff;
-    --shadow: 0 1px 3px rgba(27,31,36,.12), 0 8px 24px rgba(27,31,36,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0d1117; --card: #161b22; --fg: #e6edf3; --muted: #9198a1;
-      --border: #30363d; --accent: #4493f8; --accent-fg: #0d1117;
-      --shadow: 0 1px 3px rgba(1,4,9,.6), 0 8px 24px rgba(1,4,9,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
-  header { margin-bottom: 3rem; }
-  .brand { display: block; height: auto; border-radius: 8px; margin-bottom: 1.5rem; }
-  .logo { font-size: 2.6rem; font-weight: 800; letter-spacing: -.02em; margin: 0; }
-  .logo span { color: var(--accent); }
-  .tagline { color: var(--muted); font-size: 1.15rem; margin: .6rem 0 0; max-width: 42rem; }
-  .grid {
-    display: grid; gap: 1.1rem;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
   a.card {
     display: flex; flex-direction: column; gap: .5rem;
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
     padding: 1.4rem 1.5rem; text-decoration: none; color: inherit;
-    box-shadow: var(--shadow); transition: border-color .12s ease;
   }
-  a.card:hover { border-color: var(--accent); }
   .card .lang { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: .55rem; }
   .card .badge {
     font: 600 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    padding: .28rem .5rem; border-radius: 6px; background: var(--accent); color: var(--accent-fg);
+    padding: .28rem .5rem; border-radius: 6px; background: var(--button); color: var(--button-fg);
   }
   .card .desc { color: var(--muted); font-size: .95rem; }
   .card .pkg {
@@ -52,27 +23,36 @@
     background: rgba(127,127,127,.14); padding: .32rem .5rem; border-radius: 6px;
   }
   .card .entry { color: var(--accent); font: 600 .82rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: auto; }
-  footer { margin-top: 3.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
-  footer a { color: var(--accent); }
   .note {
-    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
     border-radius: 8px; padding: 1rem 1.25rem; margin: 2.5rem 0 0; color: var(--muted); font-size: .95rem;
   }
   .note code { font-size: .85em; background: rgba(127,127,127,.15); padding: .1em .4em; border-radius: 4px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="brand" src="../assets/pulse-eight-logo.png" alt="Pulse-Eight" width="200" height="93">
-    <h1 class="logo">lib<span>CEC</span> <small style="font-size:1rem;color:var(--muted);font-weight:600;vertical-align:middle">API docs</small></h1>
-    <p class="tagline">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../">lib<span>CEC</span></a>
+    <nav aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../vendor/support/">Compatibility</a>
+      <a href="../adopters/">Works with</a>
+      <a href="../contribute/">Contribute</a>
+      <a href="./" aria-current="page">API docs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>API documentation</h1>
+  <p>
       Cross-platform library for controlling CEC-capable HDMI hardware (TVs, AV
       receivers) over the same core engine. All six interfaces below wrap one
       API surface — <code>ICECAdapter</code> and the protocol types in
       <code>cectypes.h</code>.
     </p>
-  </header>
 
   <div class="grid">
     <a class="card" href="../cpp/">
@@ -115,10 +95,13 @@
     The C/C++ reference documents them in the most depth; the others mirror them.
   </div>
 
-  <footer>
-    Generated from the <a href="https://github.com/Pulse-Eight/libcec">Pulse-Eight/libcec</a>
-    source tree. <a href="../">libCEC home page</a>. libCEC is Copyright &copy; Pulse-Eight Limited, dual-licensed (GPL-2.0-or-later / commercial).
-  </footer>
-</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://www.pulse-eight.com/"><img src="../assets/pulse-eight-logo.png" alt="Pulse-Eight" width="120" height="56"></a>
+    <p>Generated from the <a href="https://github.com/Pulse-Eight/libcec">Pulse-Eight/libcec</a>
+    source tree. libCEC is Copyright &copy; Pulse-Eight Limited, dual-licensed (GPL-2.0-or-later / commercial).</p>
+  </div>
+</footer>
 </body>
 </html>

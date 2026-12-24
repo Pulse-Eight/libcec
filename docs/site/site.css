@@ -17,6 +17,7 @@ a { color: var(--accent); }
 .top { background: var(--bar); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 2rem; padding-block: .8rem; }
 .logo { font-size: 1.7rem; font-weight: 800; color: #fff; text-decoration: none; }
+.logo span { color: #2bb8c0; }
 nav { display: flex; flex-wrap: wrap; gap: .2rem; }
 nav a { color: #dbe7e9; text-decoration: none; padding: .35rem .7rem; border-radius: 6px; }
 nav a:hover { background: #24434a; }
