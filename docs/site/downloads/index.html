@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads - libCEC</title>
+<meta name="description" content="Download libCEC for Windows, or get it for Linux, macOS and Raspberry Pi.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../">libCEC</a>
+    <nav aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../downloads/" aria-current="page">Downloads</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../vendor/support/">Compatibility</a>
+      <a href="../adopters/">Works with</a>
+      <a href="../contribute/">Contribute</a>
+      <a href="../api/">API docs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>Downloads</h1>
+<p>Many applications already include libCEC. On Windows you may still need the driver for the USB-CEC adapter, which is
+part of the Windows installer.</p>
+<p class="actions">
+  <a class="button" href="https://github.com/Pulse-Eight/libcec/releases/latest">Latest release for Windows</a>
+  <a class="button plain" href="https://github.com/Pulse-Eight/libcec">Source code</a>
+</p>
+<div class="grid">
+  <section class="card"><h2>Windows</h2>
+    <p>Choose <code>libcec-x64</code> for 64-bit Windows or <code>libcec-x86</code> for 32-bit. The installer can also
+    install only the driver. Files with <code>dbg</code> in the name are for developers.</p></section>
+  <section class="card"><h2>Linux and Raspberry Pi</h2>
+    <p>Install it from your distribution's packages, or build it:
+    <a href="https://github.com/Pulse-Eight/libcec/blob/master/docs/README.linux.md">Linux</a>,
+    <a href="https://github.com/Pulse-Eight/libcec/blob/master/docs/README.raspberrypi.md">Raspberry Pi</a>.</p></section>
+  <section class="card"><h2>macOS</h2>
+    <p>Build it from source: <a href="https://github.com/Pulse-Eight/libcec/blob/master/docs/README.osx.md">macOS instructions</a>.</p></section>
+  <section class="card"><h2>Developers</h2>
+    <pre>dotnet add package LibCecSharp
+npm install libcec
+cargo add libcec</pre>
+    <p>These packages use the native library, so install libCEC as well.</p></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://www.pulse-eight.com/"><img src="../assets/pulse-eight-logo.png" alt="Pulse-Eight" width="120" height="56"></a>
+    <p>libCEC is copyright &copy; Pulse-Eight Limited, dual-licensed GPL-2.0-or-later / commercial.<br>
+    <a href="https://github.com/Pulse-Eight/libcec">Source on GitHub</a> &middot;
+    <a href="https://www.pulse-eight.com/Home/Contact">Contact Pulse-Eight</a></p>
+  </div>
+</footer>
+</body>
+</html>

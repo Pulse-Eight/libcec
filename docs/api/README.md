@@ -13,8 +13,9 @@ per binding, assembled into a single site and published to GitHub Pages by
 | Python | [Sphinx](https://www.sphinx-doc.org/) | SWIG `cec` module from `src/libcec/libcec.i` | [`python/conf.py`](python/conf.py) |
 | Rust | [rustdoc](https://doc.rust-lang.org/rustdoc/) | `src/rust/src/**` | the crate's own doc comments |
 
-The [landing page](landing/index.html) links the five together. The same site
-also carries the [contributor agreement](../contributor-agreement/index.html) at
+The [landing page](landing/index.html), published at `/api/`, links the five
+together. The same site carries the libCEC website ([`docs/site`](../site),
+plain HTML with no build step) at its root, and the [contributor agreement](../contributor-agreement/index.html) at
 `/contributor-agreement/`, which is where the agreement check on pull requests
 sends contributors. All bindings
 wrap the same core engine (`ICECAdapter` + the protocol types in

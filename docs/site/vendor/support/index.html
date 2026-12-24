@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility - libCEC</title>
+<meta name="description" content="Which TVs and AV receivers work with libCEC, and what to check when something does not.">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../">libCEC</a>
+    <nav aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../downloads/">Downloads</a>
+      <a href="../../faq/">FAQ</a>
+      <a href="../../vendor/support/" aria-current="page">Compatibility</a>
+      <a href="../../adopters/">Works with</a>
+      <a href="../../contribute/">Contribute</a>
+      <a href="../../api/">API docs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>Compatibility</h1>
+<p>Most TVs and AV receivers with HDMI-CEC should work with libCEC. What each one supports varies by model, even within
+one brand, so we can't promise that every feature works on yours.</p>
+<h2>Turn CEC on first</h2>
+<p>CEC is often switched off in the TV's menu, and manufacturers have their own names for it:</p>
+<table>
+<thead><tr><th>Brand</th><th>Name for CEC</th></tr></thead>
+<tbody>
+<tr><td>Samsung</td><td>Anynet+</td></tr>
+<tr><td>LG</td><td>SimpLink</td></tr>
+<tr><td>Sony</td><td>BRAVIA Sync</td></tr>
+<tr><td>Panasonic</td><td>VIERA Link</td></tr>
+<tr><td>Philips</td><td>EasyLink</td></tr>
+<tr><td>Toshiba</td><td>REGZA Link</td></tr>
+<tr><td>Sharp</td><td>Aquos Link</td></tr>
+</tbody>
+</table>
+<h2>What tends to vary</h2>
+<ul>
+  <li><strong>Switching off:</strong> some Samsung models only do it with "Auto-Standby" turned on in the Anynet+ settings.</li>
+  <li><strong>Volume:</strong> CEC volume control is for AV receivers, and some TVs don't pass it on.</li>
+  <li><strong>Remote buttons:</strong> each TV chooses which buttons it sends over CEC. Some only send the arrows, OK and back.</li>
+  <li><strong>Panasonic play and pause buttons:</strong> you may need to change the remote's mode. Hold the lower power
+  button, press 7, 3, Stop, then let go.</li>
+</ul>
+<h2>If something doesn't work</h2>
+<p>Look through the <a href="https://github.com/Pulse-Eight/libcec/issues">reports on GitHub</a> for your TV, or add a new
+one. Include the make and model, what you connected it to, and the output of <code>cec-client</code>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://www.pulse-eight.com/"><img src="../../assets/pulse-eight-logo.png" alt="Pulse-Eight" width="120" height="56"></a>
+    <p>libCEC is copyright &copy; Pulse-Eight Limited, dual-licensed GPL-2.0-or-later / commercial.<br>
+    <a href="https://github.com/Pulse-Eight/libcec">Source on GitHub</a> &middot;
+    <a href="https://www.pulse-eight.com/Home/Contact">Contact Pulse-Eight</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - libCEC</title>
+<script>
+  // The old site ignored case and allowed /faq/index/1; GitHub Pages does neither.
+  (function () {
+    var base = /\.github\.io$/.test(location.hostname) ? '/libcec/' : '/';
+    var path = location.pathname.slice(base.length).toLowerCase().split('/').filter(Boolean);
+    var pages = { faq: 'faq/', downloads: 'downloads/', adopters: 'adopters/', contribute: 'contribute/',
+                  vendor: 'vendor/support/', home: path[1] === 'contribute' ? 'contribute/' : '' };
+    if (Object.prototype.hasOwnProperty.call(pages, path[0]) && location.pathname !== base + pages[path[0]]) {
+      location.replace(base + pages[path[0]]);
+      return;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('home').href = base;
+    });
+  })();
+</script>
+<style>body { font: 18px/1.6 system-ui, sans-serif; margin: 4rem auto; max-width: 40rem; padding: 0 1.25rem; }</style>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a id="home" href="/">libCEC home page</a></p>
+</body>
+</html>

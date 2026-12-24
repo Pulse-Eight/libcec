@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - libCEC</title>
+<meta name="description" content="Answers to common questions about libCEC, the USB-CEC adapter and Kodi.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../">libCEC</a>
+    <nav aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../faq/" aria-current="page">FAQ</a>
+      <a href="../vendor/support/">Compatibility</a>
+      <a href="../adopters/">Works with</a>
+      <a href="../contribute/">Contribute</a>
+      <a href="../api/">API docs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>Frequently asked questions</h1>
+<details>
+<summary>Where can I find Kodi with CEC support?</summary>
+<p>Kodi includes libCEC. Download it from <a href="https://kodi.tv/">kodi.tv</a>.</p>
+</details>
+<details>
+<summary>Where are the CEC adapter's settings in Kodi?</summary>
+<p>Go to Settings, System, Input, Peripherals, then CEC Adapter. The names vary a little between Kodi versions.</p>
+</details>
+<details>
+<summary>What do the main settings in Kodi do?</summary>
+<dl>
+<dt>Enabled</dt><dd>Use the CEC adapter in Kodi.</dd>
+<dt>HDMI port number</dt><dd>The HDMI port on your TV or AV receiver that the CEC adapter is connected to.</dd>
+<dt>Connected to HDMI device</dt><dd>What the adapter is plugged into: 0 for the TV, 5 for an AV receiver.</dd>
+<dt>Use the TV's language setting</dt><dd>Asks the TV for its language and uses the same one in Kodi.</dd>
+<dt>Power on the TV when starting Kodi</dt><dd>Switches the TV on when Kodi starts.</dd>
+<dt>Power off devices when stopping Kodi</dt><dd>Puts your devices in standby when Kodi stops. When this is off, Kodi only tells them it is no longer the active source.</dd>
+<dt>Put devices in standby mode when activating screensaver</dt><dd>Puts your devices in standby when the screensaver starts, and wakes the TV when it stops.</dd>
+<dt>Put this PC in standby mode when the TV is switched off</dt><dd>The PC follows the TV into standby.</dd>
+<dt>Port</dt><dd>The adapter's COM port. Only needed if it isn't found automatically.</dd>
+</dl>
+</details>
+<details>
+<summary>My adapter is connected to an AV receiver, but I can't control its volume in Kodi</summary>
+<p>In the adapter's settings, set "Connected to HDMI device" to 5 and set the correct HDMI port number. Then unplug the adapter's USB cable and plug it back in, or restart Kodi.</p>
+</details>
+<details>
+<summary>Which COM port is my adapter using?</summary>
+<ul>
+<li><strong>Any system:</strong> run <code>cec-client -l</code> to list every adapter and its port. On Windows, run it from the folder where libCEC is installed.</li>
+<li><strong>Windows:</strong> open Device Manager, then Ports, and open the CEC adapter's properties.</li>
+<li><strong>Linux:</strong> run <code>ls /dev/ttyACM*</code>. The adapter is usually the first or only entry.</li>
+</ul>
+</details>
+<details>
+<summary>Kodi says "Could not detect the CEC port. Set it up manually."</summary>
+<p>Find the adapter's COM port as described above, and enter it as "Port" in the adapter's settings in Kodi.</p>
+</details>
+<details>
+<summary>Kodi says "Could not detect the CEC adapter."</summary>
+<p>Check "Connected to HDMI device" in the adapter's settings. If you have an AV receiver and see this message with the setting at 5, set it to 0.</p>
+</details>
+<details>
+<summary>Windows asks for a driver when I plug in the adapter</summary>
+<p>Close the message, then run the Windows installer from the <a href="../downloads/">downloads page</a>. It includes the driver.</p>
+</details>
+<details>
+<summary>My TV can't find the Raspberry Pi over CEC</summary>
+<p>Add <code>hdmi_force_hotplug=1</code> to the Pi's <code>config.txt</code> and restart it.</p>
+</details>
+<p>Not answered here? <a href="https://support.pulse-eight.com/">Pulse-Eight support</a> can help with the adapters, and you can report a problem with libCEC <a href="https://github.com/Pulse-Eight/libcec/issues">on GitHub</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://www.pulse-eight.com/"><img src="../assets/pulse-eight-logo.png" alt="Pulse-Eight" width="120" height="56"></a>
+    <p>libCEC is copyright &copy; Pulse-Eight Limited, dual-licensed GPL-2.0-or-later / commercial.<br>
+    <a href="https://github.com/Pulse-Eight/libcec">Source on GitHub</a> &middot;
+    <a href="https://www.pulse-eight.com/Home/Contact">Contact Pulse-Eight</a></p>
+  </div>
+</footer>
+</body>
+</html>

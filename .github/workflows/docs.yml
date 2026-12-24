@@ -7,7 +7,8 @@ name: API docs
 #   TypeDoc -> Node.js     (src/nodejs/index.d.ts)
 #   Sphinx  -> Python      (SWIG-generated cec module from src/libcec/libcec.i)
 #   rustdoc -> Rust        (src/rust)
-# A hand-written landing page (docs/api/landing) links the five together.
+# A hand-written landing page (docs/api/landing), at /api/, links the five together.
+# The website itself (docs/site) is plain HTML and sits at the root.
 # The contributor agreement (docs/contributor-agreement) rides along at
 # /contributor-agreement/, where the agreement check sends contributors.
 
@@ -22,6 +23,7 @@ on:
       - 'src/libcec/libcec.i'
       - 'src/libcec/SwigHelper.h'
       - 'docs/api/**'
+      - 'docs/site/**'
       - 'docs/contributor-agreement/**'
       - '.github/workflows/docs.yml'
       - 'CMakeLists.txt'
@@ -149,9 +151,11 @@ jobs:
              "${GITHUB_WORKSPACE}/site/rust/index.html"
 
       # --- Assemble + upload -----------------------------------------------
-      - name: Add landing page, contributor agreement + shared assets
+      - name: Add website, API landing page, contributor agreement + shared assets
         run: |
-          cp docs/api/landing/index.html site/index.html
+          cp -r docs/site/. site/
+          mkdir -p site/api
+          cp docs/api/landing/index.html site/api/index.html
           cp -r docs/api/assets site/assets
           mkdir -p site/contributor-agreement
           cp docs/contributor-agreement/index.html site/contributor-agreement/index.html

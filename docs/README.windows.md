@@ -2,7 +2,7 @@
 
 ### Developing a .Net application
 To develop a .Net application that uses LibCecSharp:
-* download the latest binary version from [our website](http://libcec.pulse-eight.com/Downloads)
+* download the latest binary version from [our website](https://pulse-eight.github.io/libcec/downloads/)
 * add a reference to `LibCecSharp.dll`. It's installed to `C:\Program Files (x86)\Pulse-Eight\USB-CEC Adapter\net8.0` by default
 * the minimum .Net version required for LibCecSharp is 8.0. `LibCecSharp` is now a single pure-C# assembly (namespace `CecSharp`) — the old C++/CLI `LibCecSharp` (.NET Framework) and `LibCecSharpCore` (net8.0) wrappers have been replaced by this one binding. It also builds and runs on Linux/macOS/Raspberry Pi.
 * WinForms/WPF apps target `net8.0-windows`; console/service apps target `net8.0`
