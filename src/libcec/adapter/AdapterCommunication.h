@@ -204,6 +204,9 @@ namespace CEC
      */
     virtual uint16_t GetPhysicalAddress(void) = 0;
 
+    // Some adapters expose the live route without signalling address changes.
+    virtual bool NeedsPhysicalAddressPolling(void) const { return false; }
+
     /*!
      * @return The vendor id for this device
      */

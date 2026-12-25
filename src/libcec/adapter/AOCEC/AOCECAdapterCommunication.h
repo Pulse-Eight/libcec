@@ -76,6 +76,7 @@ namespace CEC
     bool GetConfiguration(libcec_configuration & UNUSED(configuration)) { return false; }
     std::string GetPortName(void) { return std::string("AOCEC"); }
     uint16_t GetPhysicalAddress(void);
+    bool NeedsPhysicalAddressPolling(void) const override { return true; }
     bool SetControlledMode(bool UNUSED(controlled)) { return true; }
     cec_vendor_id GetVendorId(void);
     bool SupportsSourceLogicalAddress(const cec_logical_address address) { return address > CECDEVICE_TV && address <= CECDEVICE_BROADCAST; }

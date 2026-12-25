@@ -251,7 +251,7 @@ bool CLibCEC::SetLogicalAddress(cec_logical_address iLogicalAddress)
 
 bool CLibCEC::SetPhysicalAddress(uint16_t iPhysicalAddress /* = CEC_DEFAULT_PHYSICAL_ADDRESS */)
 {
-  return m_client ? m_client->SetPhysicalAddress(iPhysicalAddress) : false;
+  return m_client ? m_client->SetPhysicalAddress(iPhysicalAddress, true) : false;
 }
 
 bool CLibCEC::SetHDMIPort(cec_logical_address iBaseDevice, uint8_t iPort /* = CEC_DEFAULT_HDMI_PORT */)

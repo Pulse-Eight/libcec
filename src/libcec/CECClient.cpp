@@ -51,6 +51,7 @@ using namespace CEC;
 
 CCECClient::CCECClient(CCECProcessor *processor, const libcec_configuration &configuration) :
     m_processor(processor),
+    m_bAutoPhysicalAddress(true),
     m_bInitialised(false),
     m_bRegistered(false),
     m_iCurrentButton(CEC_USER_CONTROL_CODE_UNKNOWN),
@@ -190,6 +191,7 @@ bool CCECClient::SetHDMIPort(const cec_logical_address iBaseDevice, const uint8_
   // update the configuration
   {
     CLockObject lock(m_mutex);
+    m_bAutoPhysicalAddress = false;
     if (m_configuration.baseDevice == iBaseDevice &&
         m_configuration.iHDMIPort == iPort &&
         CLibCEC::IsValidPhysicalAddress(m_configuration.iPhysicalAddress) &&
@@ -341,18 +343,24 @@ bool CCECClient::SetPhysicalAddress(const libcec_configuration &configuration)
     return true;
   }
 
-  // reset to defaults if something went wrong
-  if (m_processor->CECInitialised()) {
+  // Leave an automatically addressed source unrouted until the adapter has a route.
+  if (m_processor->CECInitialised() && !RefreshAutoPhysicalAddress())
     ResetPhysicalAddress();
-  }
   return false;
 }
 
-bool CCECClient::SetPhysicalAddress(const uint16_t iPhysicalAddress)
+bool CCECClient::SetPhysicalAddress(const uint16_t iPhysicalAddress, bool bConfigured)
 {
   // update the configuration
   {
     CLockObject lock(m_mutex);
+    if (bConfigured)
+    {
+      m_bAutoPhysicalAddress = false;
+      m_configuration.bAutodetectAddress = 0;
+      m_configuration.baseDevice = CECDEVICE_UNKNOWN;
+      m_configuration.iHDMIPort = CEC_HDMI_PORTNUMBER_NONE;
+    }
     if (m_configuration.iPhysicalAddress == iPhysicalAddress)
       return true;
     m_configuration.iPhysicalAddress = iPhysicalAddress;
@@ -616,8 +624,80 @@ bool CCECClient::SendStandbyDevices(const cec_logical_address address /* = CECDE
   return m_processor->StandbyDevice(GetPrimaryLogicalAddress(), address);
 }
 
+bool CCECClient::GetPolledPhysicalAddress(uint16_t &iAddress)
+{
+  {
+    CLockObject lock(m_mutex);
+    if (!m_bAutoPhysicalAddress)
+      return false;
+  }
+  return m_processor->GetPolledPhysicalAddress(iAddress);
+}
+
+bool CCECClient::TransmitPhysicalAddressCommand(const cec_command &command, bool bIsReply)
+{
+  uint16_t iAddress;
+  if (!GetPolledPhysicalAddress(iAddress))
+    return Transmit(command, bIsReply);
+  if (iAddress == CEC_INVALID_PHYSICAL_ADDRESS)
+    return false;
+
+  cec_command announcement(command);
+  announcement.parameters.data[0] = (uint8_t)(iAddress >> 8);
+  announcement.parameters.data[1] = (uint8_t)iAddress;
+  if (!Transmit(announcement, bIsReply))
+    return false;
+
+  // The address ioctl and frame write are separate. Use the command handler's
+  // existing retry if a hotplug changed the address during transmission.
+  uint16_t iCurrentAddress;
+  return GetPolledPhysicalAddress(iCurrentAddress) && iCurrentAddress == iAddress;
+}
+
+bool CCECClient::RefreshAutoPhysicalAddress(void)
+{
+  uint16_t iAddress;
+  if (!GetPolledPhysicalAddress(iAddress))
+    return false;
+
+  CECDEVICEVEC devices;
+  {
+    CLockObject lock(m_mutex);
+    if (!m_bAutoPhysicalAddress)
+      return false;
+
+    m_configuration.baseDevice = CECDEVICE_UNKNOWN;
+    m_configuration.iHDMIPort = CEC_HDMI_PORTNUMBER_NONE;
+    m_configuration.bAutodetectAddress = iAddress != CEC_INVALID_PHYSICAL_ADDRESS;
+    if (m_configuration.iPhysicalAddress != iAddress)
+    {
+      m_configuration.iPhysicalAddress = iAddress;
+      if (m_bInitialised)
+        QueueConfigurationChanged(m_configuration);
+    }
+
+    CECDEVICEVEC owned;
+    m_processor->GetDevices()->GetByLogicalAddresses(owned, m_configuration.logicalAddresses);
+    for (auto* device : owned)
+    {
+      if (device->GetCurrentPhysicalAddress() != iAddress)
+      {
+        device->SetPhysicalAddress(iAddress);
+        if (m_bInitialised && iAddress != CEC_INVALID_PHYSICAL_ADDRESS)
+          devices.push_back(device);
+      }
+    }
+  }
+
+  for (auto* device : devices)
+    device->TransmitPhysicalAddress(false);
+  return true;
+}
+
 bool CCECClient::SendSetActiveSource(const cec_device_type type /* = CEC_DEVICE_TYPE_RESERVED */)
 {
+  const bool bAutoAddress = RefreshAutoPhysicalAddress();
+
   // get the devices that are controlled by us
   CECDEVICEVEC devices;
   m_processor->GetDevices()->GetByLogicalAddresses(devices, m_configuration.logicalAddresses);
@@ -638,7 +718,7 @@ bool CCECClient::SendSetActiveSource(const cec_device_type type /* = CEC_DEVICE_
     // and activate it
     if (!m_processor->CECInitialised())
       device->MarkAsActiveSource();
-    else if (device->HasValidPhysicalAddress())
+    else if (device->HasValidPhysicalAddress() || bAutoAddress)
       return device->ActivateSource();
   }
 
@@ -1001,6 +1081,12 @@ bool CCECClient::SetConfiguration(const libcec_configuration &configuration)
 
   {
     CLockObject lock(m_mutex);
+    // RegisterClient reapplies our resolved configuration. Only an external
+    // configuration selects automatic or manual addressing.
+    if (&configuration != &m_configuration)
+      m_bAutoPhysicalAddress = !CLibCEC::IsValidPhysicalAddress(configuration.iPhysicalAddress) &&
+                               (configuration.baseDevice == CECDEVICE_UNKNOWN ||
+                                configuration.iHDMIPort == CEC_HDMI_PORTNUMBER_NONE);
     bool activeSourceChanged = (configuration.bActivateSource != m_configuration.bActivateSource);
     bool wakeTvChanged = (configuration.wakeDevices.IsSet(CECDEVICE_TV) != m_configuration.wakeDevices.IsSet(CECDEVICE_TV));
 
