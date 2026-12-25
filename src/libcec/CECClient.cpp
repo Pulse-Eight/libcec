@@ -341,8 +341,9 @@ bool CCECClient::SetPhysicalAddress(const libcec_configuration &configuration)
     return true;
   }
 
-  // reset to defaults if something went wrong
-  if (m_processor->CECInitialised()) {
+  // reset to defaults if something went wrong. the AOCEC adapter reports the address once the
+  // driver has one, a default address would make the TV switch to the wrong input
+  if (m_processor->CECInitialised() && m_processor->GetAdapterType() != ADAPTERTYPE_AOCEC) {
     ResetPhysicalAddress();
   }
   return false;
@@ -638,7 +639,7 @@ bool CCECClient::SendSetActiveSource(const cec_device_type type /* = CEC_DEVICE_
     // and activate it
     if (!m_processor->CECInitialised())
       device->MarkAsActiveSource();
-    else if (device->HasValidPhysicalAddress())
+    else
       return device->ActivateSource();
   }
 
