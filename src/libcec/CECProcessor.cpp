@@ -905,8 +905,17 @@ bool CCECProcessor::RegisterClient(CECClientPtr client)
   // mark as uninitialised
   client->SetInitialised(false);
 
+  // a base device + HDMI port that the client configured are only used when no physical
+  // address is set, so neither the detected address nor the one that was saved in the
+  // eeprom may be filled in for it: either would take precedence over the configured port
+  const bool bHDMIPortConfigured =
+      (configuration.baseDevice != CECDEVICE_UNKNOWN) &&
+      (configuration.iHDMIPort >= CEC_MIN_HDMI_PORTNUMBER) &&
+      (configuration.iHDMIPort <= CEC_MAX_HDMI_PORTNUMBER);
+
   uint16_t detectedAddress = 0;
   if ((configuration.bAutodetectAddress == 1)
+      && !bHDMIPortConfigured
       && (!CLibCEC::IsValidPhysicalAddress(configuration.iPhysicalAddress))
       && ((detectedAddress = GetDetectedPhysicalAddress()) != CEC_INVALID_PHYSICAL_ADDRESS)
       && CLibCEC::IsValidPhysicalAddress(detectedAddress)) {
@@ -921,7 +930,8 @@ bool CCECProcessor::RegisterClient(CECClientPtr client)
       {
         if (!config.deviceTypes.IsEmpty())
           configuration.deviceTypes = config.deviceTypes;
-        if (!CLibCEC::IsValidPhysicalAddress(configuration.iPhysicalAddress)
+        if (!bHDMIPortConfigured
+          && !CLibCEC::IsValidPhysicalAddress(configuration.iPhysicalAddress)
           && CLibCEC::IsValidPhysicalAddress(config.iPhysicalAddress))
           configuration.iPhysicalAddress = config.iPhysicalAddress;
         snprintf(configuration.strDeviceName, LIBCEC_OSD_NAME_SIZE, "%s", config.strDeviceName);
