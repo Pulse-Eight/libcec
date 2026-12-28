@@ -9,6 +9,7 @@ libcec (8.1.7.1~#DIST#) #DIST#; urgency=medium
   * changed: the Pulse-Eight copyright years read 2011-2026 everywhere, the .NET assembly and the cec.dll version resource included
   * changed: debian - libcec8-dev is Multi-Arch: same, and the libudev-dev build dependency is Linux-only
   * changed: every binding's documentation leads with its registry install (npm, NuGet, crates.io) rather than with building from this tree, and says the package binds the native library rather than carrying it
+  * changed: a base device and HDMI port that were set explicitly take precedence over the autodetected address on every path, as SetConfiguration() already applied them; cectypes.h documents that, rather than the reverse, and that bAutodetectAddress is also read when a client registers
   * fixed: RPi - VideoCore callbacks are handled on a thread libCEC sizes itself; vcos asks for a 4KiB stack and does not check that it was granted, so on musl the first log message a callback formatted ran off the end of it (#746)
   * fixed: RPi - logical address loss and physical address changes are reported off the callback dispatch thread; each transmitted from the thread that delivers the confirmation it waits for, so a lost address was renegotiated blind and a hotplug reported its new physical address to nothing
   * fixed: RPi - the VideoCore host was only torn down when it had never been set up, and passive mode was left after the host connection that call needs had been closed

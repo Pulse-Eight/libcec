@@ -316,6 +316,16 @@ bool CCECClient::SetPhysicalAddress(const libcec_configuration &configuration)
     return true;
   }
 
+  // use the base device + hdmi port settings. like in SetConfiguration(), a port that was
+  // set explicitly takes precedence over autodetection
+  if ((configuration.baseDevice != CECDEVICE_UNKNOWN) &&
+    (configuration.iHDMIPort != CEC_HDMI_PORTNUMBER_NONE) &&
+    SetHDMIPort(configuration.baseDevice, configuration.iHDMIPort))
+  {
+    LIB_CEC->AddLog(CEC_LOG_DEBUG, "using device/input physical address %04X", m_configuration.iPhysicalAddress);
+    return true;
+  }
+
   // try to autodetect the address
   if (AutodetectPhysicalAddress())
   {
@@ -329,15 +339,6 @@ bool CCECClient::SetPhysicalAddress(const libcec_configuration &configuration)
     }
     LIB_CEC->AddLog(CEC_LOG_DEBUG, "using auto-detected physical address %04X", iDetected);
     SetDevicePhysicalAddress(iDetected);
-    return true;
-  }
-
-  // use the base device + hdmi port settings
-  if ((configuration.baseDevice != CECDEVICE_UNKNOWN) &&
-    (configuration.iHDMIPort != CEC_HDMI_PORTNUMBER_NONE) &&
-    SetHDMIPort(configuration.baseDevice, configuration.iHDMIPort))
-  {
-    LIB_CEC->AddLog(CEC_LOG_DEBUG, "using device/input physical address %04X", m_configuration.iPhysicalAddress);
     return true;
   }
 
