@@ -91,6 +91,7 @@ CCECProcessor::CCECProcessor(CLibCEC *libcec) :
     m_iStandardLineTimeout(3),
     m_iRetryLineTimeout(3),
     m_iLastTransmission(0),
+    m_iSelectedPath(CEC_INVALID_PHYSICAL_ADDRESS),
     m_bMonitor(true),
     m_addrAllocator(NULL),
     m_bStallCommunication(false),
@@ -152,6 +153,7 @@ void CCECProcessor::ResetMembers(void)
   m_iStandardLineTimeout = 3;
   m_iRetryLineTimeout = 3;
   m_iLastTransmission = 0;
+  m_iSelectedPath = CEC_INVALID_PHYSICAL_ADDRESS;
   m_busDevices->ResetDeviceStatus();
 }
 
@@ -591,6 +593,18 @@ uint16_t CCECProcessor::GetDetectedPhysicalAddress(void) const
   return m_communication ? m_communication->GetPhysicalAddress() : CEC_INVALID_PHYSICAL_ADDRESS;
 }
 
+void CCECProcessor::SetSelectedPath(uint16_t iPhysicalAddress)
+{
+  CLockObject lock(m_mutex);
+  m_iSelectedPath = iPhysicalAddress;
+}
+
+uint16_t CCECProcessor::GetSelectedPath(void)
+{
+  CLockObject lock(m_mutex);
+  return m_iSelectedPath;
+}
+
 bool CCECProcessor::ClearLogicalAddresses(void)
 {
   cec_logical_addresses addresses; addresses.Clear();
@@ -986,6 +1000,18 @@ bool CCECProcessor::RegisterClient(CECClientPtr client)
 
   // report our OSD name to the TV, since some TVs don't request it
   client->GetPrimaryDevice()->TransmitOSDName(CECDEVICE_TV, false);
+
+  // the TV selected this device before it was registered, and still waits for <Active Source>
+  CCECBusDevice *primary = client->GetPrimaryDevice();
+  uint16_t iSelectedPath = GetSelectedPath();
+  if (bReturn && primary && CLibCEC::IsValidPhysicalAddress(iSelectedPath) &&
+      iSelectedPath == primary->GetCurrentPhysicalAddress() && !primary->IsActiveSource())
+  {
+    m_libcec->AddLog(CEC_LOG_DEBUG, "the TV selected physical address %04x before the client was registered", iSelectedPath);
+    primary->MarkAsActiveSource();
+    primary->TransmitActiveSource(true);
+  }
+  SetSelectedPath(CEC_INVALID_PHYSICAL_ADDRESS);
 
   // request the power status of the TV
   tv->RequestPowerStatus(sourceAddress, true, true);
