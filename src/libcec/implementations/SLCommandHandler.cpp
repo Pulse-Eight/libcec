@@ -379,6 +379,11 @@ int CSLCommandHandler::HandleSetStreamPath(const cec_command &command)
 void CSLCommandHandler::IgnoreTvRoutingChanges(void)
 {
   CLockObject lock(m_SLMutex);
+  /* only while the TV powers on. it repeats the SimpLink handshake every few seconds while
+     it's on and sends the vendor 'power on' command whenever it switches to this source, so
+     arming the window again then would stop the user from switching away from libCEC */
+  if (m_bSLEnabled)
+    return;
   m_ignoreTvRoute.Init(SL_IGNORE_TV_ROUTE_TIMEOUT_MS);
 }
 
@@ -403,6 +408,19 @@ bool CSLCommandHandler::SuppressTvRoutingChange(const cec_command &command)
   LIB_CEC->AddLog(CEC_LOG_DEBUG, "ignoring the TV's routing change, keeping %s (%X) as the active source", activeSource->GetLogicalAddressName(), activeSource->GetLogicalAddress());
   activeSource->GetHandler()->ScheduleActivateSource(SL_TV_ROUTE_SETTLE_MS);
   activeSource->MarkHandlerReady();
+
+  /* the TV switched to the source that is kept active, so it finished powering on.
+     routing changes after this one come from the user and must not be ignored */
+  if (command.parameters.size >= 2)
+  {
+    uint16_t iAddress = ((uint16_t)command.parameters[0] << 8) | ((uint16_t)command.parameters[1]);
+    if (iAddress == activeSource->GetCurrentPhysicalAddress())
+    {
+      LIB_CEC->AddLog(CEC_LOG_DEBUG, "the TV switched to %s (%X), no longer ignoring its routing changes", activeSource->GetLogicalAddressName(), activeSource->GetLogicalAddress());
+      CLockObject lock(m_SLMutex);
+      m_ignoreTvRoute = CTimeout();
+    }
+  }
 
   return true;
 }
