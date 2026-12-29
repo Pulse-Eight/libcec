@@ -17,6 +17,7 @@ libcec (8.1.7.1~#DIST#) #DIST#; urgency=medium
   * fixed: debian - a clean left cmake's generated files in the source tree, so a second build in the same tree started dirty
   * fixed: TegraCECDev.h carried no licence header or include guard
   * fixed: release.py did not actually serialise the Jenkins builds (#743)
+  * fixed: a base device and HDMI port that were set explicitly were overridden by the address saved in the adapter's eeprom when the settings were read from it (cec-client -r); RegisterClient() filled it in as the configured physical address, which takes precedence over the port since 8.1.5. it, and the autodetected address, are now only filled in when no base device and port are set
 
   [ Barak A. Pearlmutter ]
   * added: cecc-client implements --help and --list-devices; both parsed their option and printed nothing
