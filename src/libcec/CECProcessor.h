@@ -111,6 +111,14 @@ namespace CEC
       bool                  IsPresentDevice(cec_logical_address address);
       bool                  IsPresentDeviceType(cec_device_type type);
       uint16_t              GetDetectedPhysicalAddress(void) const;
+
+      /*!
+       * @brief Remember what the TV selected last. When that woke this system up, it comes in before
+       *        a client is registered, and RegisterClient() answers it.
+       * @param iPhysicalAddress The selected address, or CEC_INVALID_PHYSICAL_ADDRESS if unknown.
+       */
+      void                  SetSelectedPath(uint16_t iPhysicalAddress);
+      uint16_t              GetSelectedPath(void);
       uint64_t              GetLastTransmission(void) const { return m_iLastTransmission; }
       cec_logical_address   GetActiveSource(bool bRequestActiveSource = true);
       bool                  IsActiveSource(cec_logical_address iAddress);
@@ -186,6 +194,7 @@ namespace CEC
       uint8_t                                     m_iStandardLineTimeout;
       uint8_t                                     m_iRetryLineTimeout;
       uint64_t                                    m_iLastTransmission;
+      uint16_t                                    m_iSelectedPath;
       CCECInputBuffer                             m_inBuffer;
       CCECDeviceMap *                             m_busDevices;
       std::map<cec_logical_address, CECClientPtr> m_clients;

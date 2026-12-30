@@ -216,6 +216,7 @@ int CCECCommandHandler::HandleActiveSource(const cec_command &command)
     {
       device->SetPhysicalAddress(iAddress);
       device->MarkAsActiveSource();
+      m_processor->SetSelectedPath(iAddress);
     }
 
     m_processor->GetDevices()->SignalAll(command.opcode);
@@ -577,6 +578,8 @@ int CCECCommandHandler::HandleRoutingChange(const cec_command &command)
       uint16_t iNewAddress = ((uint16_t)command.parameters[2] << 8) | ((uint16_t)command.parameters[3]);
       /** only powered on device send routing changes */
       device->SetPowerStatus(CEC_POWER_STATUS_ON);
+      /* a switch only tells which way it points. the TV sends <Set Stream Path> if it wants that */
+      m_processor->SetSelectedPath(command.initiator == CECDEVICE_TV ? iNewAddress : CEC_INVALID_PHYSICAL_ADDRESS);
       device->SetActiveRoute(iNewAddress);
       return COMMAND_HANDLED;
     }
@@ -657,6 +660,8 @@ int CCECCommandHandler::HandleSetStreamPath(const cec_command &command)
 
     /* one of the device handled by libCEC has been made active */
     CCECBusDevice *device = GetDeviceByPhysicalAddress(iStreamAddress);
+    /* without a client there's nobody to answer yet, so RegisterClient() does it */
+    m_processor->SetSelectedPath(device && device->IsHandledByLibCEC() ? CEC_INVALID_PHYSICAL_ADDRESS : iStreamAddress);
     if (device)
     {
       if (device->IsHandledByLibCEC())
