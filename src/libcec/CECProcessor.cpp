@@ -296,7 +296,15 @@ void *CCECProcessor::Process(void)
       if (activeSourceCheck.TimeLeft() == 0)
       {
         if (CECInitialised())
+        {
+          if (m_communication->NeedsPhysicalAddressPolling())
+          {
+            for (const auto& client : m_libcec->GetClients())
+              if (client->IsInitialised())
+                client->RefreshAutoPhysicalAddress();
+          }
           TransmitPendingActiveSourceCommands();
+        }
         activeSourceCheck.Init(ACTIVE_SOURCE_CHECK_INTERVAL);
       }
 
@@ -584,6 +592,18 @@ bool CCECProcessor::IsPresentDeviceType(cec_device_type type)
   m_busDevices->GetByType(type, devices);
   CCECDeviceMap::FilterActive(devices);
   return !devices.empty();
+}
+
+bool CCECProcessor::GetPolledPhysicalAddress(uint16_t &iAddress)
+{
+  CLockObject lock(m_mutex);
+  if (!m_communication || !m_communication->NeedsPhysicalAddressPolling())
+    return false;
+
+  iAddress = m_communication->GetPhysicalAddress();
+  if (!CLibCEC::IsValidPhysicalAddress(iAddress))
+    iAddress = CEC_INVALID_PHYSICAL_ADDRESS;
+  return true;
 }
 
 uint16_t CCECProcessor::GetDetectedPhysicalAddress(void) const
