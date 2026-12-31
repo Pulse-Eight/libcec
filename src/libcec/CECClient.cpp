@@ -812,7 +812,7 @@ uint8_t CCECClient::SendVolumeUp(bool bSendRelease /* = true */)
   if (primary == CECDEVICE_UNKNOWN)
     return (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
 
-  if (!audio || !audio->IsPresent())
+  if (!audio || !audio->IsFound())
   {
     CCECTV* tv(m_processor->GetTV());
     tv->TransmitVolumeUp(primary, bSendRelease);
@@ -832,7 +832,7 @@ uint8_t CCECClient::SendVolumeDown(bool bSendRelease /* = true */)
   if (primary == CECDEVICE_UNKNOWN)
     return (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
 
-  if (!audio || !audio->IsPresent())
+  if (!audio || !audio->IsFound())
   {
     CCECTV* tv(m_processor->GetTV());
     tv->TransmitVolumeDown(primary, bSendRelease);
@@ -852,7 +852,7 @@ uint8_t CCECClient::SendMuteAudio(void)
   if (primary == CECDEVICE_UNKNOWN)
     return (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
 
-  if (!audio || !audio->IsPresent())
+  if (!audio || !audio->IsFound())
   {
     CCECTV* tv(m_processor->GetTV());
     tv->TransmitMuteAudio(primary);
@@ -870,7 +870,7 @@ uint8_t CCECClient::AudioToggleMute(void)
   CCECBusDevice *device = GetPrimaryDevice();
   CCECAudioSystem *audio = m_processor->GetAudioSystem();
 
-  return device && audio && audio->IsPresent() ?
+  return device && audio && audio->IsFound() ?
       audio->MuteAudio(device->GetLogicalAddress()) :
       (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
 }
@@ -879,7 +879,7 @@ uint8_t CCECClient::AudioMute(void)
 {
   CCECBusDevice *device = GetPrimaryDevice();
   CCECAudioSystem *audio = m_processor->GetAudioSystem();
-  uint8_t iStatus = device && audio && audio->IsPresent() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
+  uint8_t iStatus = device && audio && audio->IsFound() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
   if ((iStatus & CEC_AUDIO_MUTE_STATUS_MASK) != CEC_AUDIO_MUTE_STATUS_MASK)
     iStatus = audio->MuteAudio(device->GetLogicalAddress());
 
@@ -890,7 +890,7 @@ uint8_t CCECClient::AudioUnmute(void)
 {
   CCECBusDevice *device = GetPrimaryDevice();
   CCECAudioSystem *audio = m_processor->GetAudioSystem();
-  uint8_t iStatus = device && audio && audio->IsPresent() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
+  uint8_t iStatus = device && audio && audio->IsFound() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
   if ((iStatus & CEC_AUDIO_MUTE_STATUS_MASK) == CEC_AUDIO_MUTE_STATUS_MASK)
     iStatus = audio->MuteAudio(device->GetLogicalAddress());
 
@@ -901,14 +901,14 @@ uint8_t CCECClient::AudioStatus(void)
 {
   CCECBusDevice *device = GetPrimaryDevice();
   CCECAudioSystem *audio = m_processor->GetAudioSystem();
-  return device && audio && audio->IsPresent() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
+  return device && audio && audio->IsFound() ? audio->GetAudioStatus(device->GetLogicalAddress()) : (uint8_t)CEC_AUDIO_VOLUME_STATUS_UNKNOWN;
 }
 
 uint8_t CCECClient::SystemAudioModeStatus(void)
 {
   CCECBusDevice *device = GetPrimaryDevice();
   CCECAudioSystem *audio = m_processor->GetAudioSystem();
-  return device && audio && audio->IsPresent() ? audio->GetSystemAudioModeStatus(device->GetLogicalAddress()) : (uint8_t)CEC_SYSTEM_AUDIO_STATUS_UNKNOWN;
+  return device && audio && audio->IsFound() ? audio->GetSystemAudioModeStatus(device->GetLogicalAddress()) : (uint8_t)CEC_SYSTEM_AUDIO_STATUS_UNKNOWN;
 }
 
 bool CCECClient::SendKeypress(const cec_logical_address iDestination, const cec_user_control_code key, bool bWait /* = true */)
