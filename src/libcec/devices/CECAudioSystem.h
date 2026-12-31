@@ -43,6 +43,13 @@ namespace CEC
     CCECAudioSystem(CCECProcessor *processor, cec_logical_address address, uint16_t iPhysicalAddress = CEC_INVALID_PHYSICAL_ADDRESS);
     virtual ~CCECAudioSystem(void) {};
 
+    /*!
+     * @brief Check whether there is an audio system. Until it sends a message or is polled it counts
+     *        as missing, so poll it if it isn't known to be there.
+     * @return True when the audio system is present, false otherwise.
+     */
+    bool IsFound(void) { return IsPresent() || GetStatus(true) == CEC_DEVICE_STATUS_PRESENT; }
+
     bool SetAudioStatus(uint8_t status);
     bool SetSystemAudioModeStatus(const cec_system_audio_status mode);
     bool TransmitAudioStatus(cec_logical_address dest, bool bIsReply);
