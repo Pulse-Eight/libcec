@@ -591,6 +591,11 @@ uint16_t CCECProcessor::GetDetectedPhysicalAddress(void) const
   return m_communication ? m_communication->GetPhysicalAddress() : CEC_INVALID_PHYSICAL_ADDRESS;
 }
 
+cec_adapter_type CCECProcessor::GetAdapterType(void) const
+{
+  return m_communication ? m_communication->GetAdapterType() : ADAPTERTYPE_UNKNOWN;
+}
+
 bool CCECProcessor::ClearLogicalAddresses(void)
 {
   cec_logical_addresses addresses; addresses.Clear();
